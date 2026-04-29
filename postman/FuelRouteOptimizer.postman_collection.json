@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "Fuel Route Optimizer",
+    "description": "Sample requests for the fuel-route-optimizer Django API. Set the `base_url` collection variable to your server (default http://127.0.0.1:8000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Route optimize - Dallas to Chicago",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Dallas, TX\",\n  \"end_location\": \"Chicago, IL\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/route-optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "route-optimize", ""]
+        },
+        "description": "Cross-country example. Expect ~960 mi route, 1-2 fuel stops in TX/OK/MO, total cost ~$300-400."
+      }
+    },
+    {
+      "name": "Route optimize - Short trip (no fuel stops)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Austin, TX\",\n  \"end_location\": \"Houston, TX\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/route-optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "route-optimize", ""]
+        },
+        "description": "Trip under 500 mi - tank covers it, no stops needed, total_fuel_cost = 0."
+      }
+    },
+    {
+      "name": "Route optimize - Cross-country (multiple stops)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Los Angeles, CA\",\n  \"end_location\": \"New York, NY\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/route-optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "route-optimize", ""]
+        },
+        "description": "~2,800 mi route requiring 5-6 fuel stops. Verifies the optimizer works on long trips."
+      }
+    },
+    {
+      "name": "Route optimize - Invalid (missing field)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start_location\": \"Dallas, TX\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/route-optimize/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "route-optimize", ""]
+        },
+        "description": "Returns 400 with validation errors."
+      }
+    }
+  ]
+}
